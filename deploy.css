@@ -1,0 +1,6 @@
+.hero {
+  background-image:
+    radial-gradient(circle at 80% 38%, rgba(255, 106, 10, 0.13), transparent 30%),
+    linear-gradient(rgba(9, 10, 8, 0.9), rgba(9, 10, 8, 0.98)),
+    url('assets/garage-texture.png');
+}

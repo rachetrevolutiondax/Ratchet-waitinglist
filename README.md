@@ -35,4 +35,4 @@ The endpoint normalizes email addresses, rejects malformed input, quietly drops 
 
 ## Assets
 
-The page currently references `../assets/ratchet-mark.png`, `../assets/straight-shooter.png`, and `../assets/garage-texture.png`. When hosting this folder by itself, copy those three files into an `assets` folder beside it and change `../assets/` to `assets/` in `index.html` and `styles.css`.
+The three required image assets are included in this folder, so it can be deployed by itself.
