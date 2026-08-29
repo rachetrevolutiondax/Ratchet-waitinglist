@@ -10,7 +10,7 @@ document.querySelectorAll('[data-waitlist-form]').forEach(form => {
 
     button.disabled = true;
     button.textContent = 'Saving…';
-    note.className = 'form-note';
+    if (note) note.className = 'form-note';
 
     try {
       const response = await fetch(WAITLIST_ENDPOINT, {
@@ -26,12 +26,16 @@ document.querySelectorAll('[data-waitlist-form]').forEach(form => {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || result.success === false) throw new Error(result.message || 'Unable to join');
-      note.textContent = "You're on the list. We'll be in touch.";
-      note.classList.add('success');
+      if (note) {
+        note.textContent = "You're on the list. We'll be in touch.";
+        note.classList.add('success');
+      }
       form.reset();
     } catch (error) {
-      note.textContent = 'Something went wrong. Please try again.';
-      note.classList.add('error');
+      if (note) {
+        note.textContent = 'Something went wrong. Please try again.';
+        note.classList.add('error');
+      }
     } finally {
       button.disabled = false;
       button.innerHTML = 'Request access <span>→</span>';
